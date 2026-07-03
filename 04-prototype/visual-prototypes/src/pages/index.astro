@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import { EVENT } from '../data/event.js';
+
+const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
+
+const PROTOTYPES = [
+	{
+		href: '/prototype-1',
+		number: '01',
+		name: 'Sunrise Coastal',
+		style: 'Coastal Modern',
+		blurb: 'Warm, editorial, destination-race feel. Sunrise gradients, serif headlines, one unmissable coral CTA.',
+		bestFor: 'Broadest appeal',
+		sponsorStrategy: 'Premium sponsor wall + featured Medical Partner card',
+		thumbClass: 'bg-gradient-to-b from-[#0B2545] via-[#3d4d7a] to-[#FF6B57]',
+		accent: '#FF6B57',
+		preview: { font: 'Georgia, serif', text: 'Run the Sunrise.', textClass: 'text-white', chip: 'bg-[#FF6B57] text-white' },
+	},
+	{
+		href: '/prototype-2',
+		number: '02',
+		name: 'Race Mode',
+		style: 'Bold Athletic',
+		blurb: 'Dark, cinematic Nike/Ironman energy. Massive uppercase type, volt highlights, race-clock countdown.',
+		bestFor: 'Competitive athletes',
+		sponsorStrategy: 'Sponsor ribbons between major sections',
+		thumbClass: 'bg-gradient-to-br from-[#0A0E1A] via-[#161D2E] to-[#0e2a3f]',
+		accent: '#D8FF3E',
+		preview: { font: "'Inter', sans-serif", text: '13.1 MILES OF OCEAN.', textClass: 'text-white font-extrabold uppercase tracking-tight', chip: 'bg-[#D8FF3E] text-[#0A0E1A]' },
+	},
+	{
+		href: '/prototype-3',
+		number: '03',
+		name: 'Beach Fest',
+		style: 'Festival / Family Fun',
+		blurb: 'Playful, tropical, illustrated. Color-coded races, sticker badges, and a beach party front and center.',
+		bestFor: 'Families & casual runners',
+		sponsorStrategy: 'Swipeable partner-card carousel (mobile-first)',
+		thumbClass: 'bg-gradient-to-b from-[#FFF8EE] via-[#FFD98A] to-[#00A6A6]',
+		accent: '#FFB01F',
+		preview: { font: "'Inter', sans-serif", text: '🌴 The most fun 13.1 in Florida 🎉', textClass: 'text-[#1f3d3d] font-bold', chip: 'bg-[#FFB01F] text-[#1f3d3d]' },
+	},
+	{
+		href: '/prototype-4',
+		number: '04',
+		name: 'Las Olas Edition',
+		style: 'Minimal Luxury',
+		blurb: 'Quiet, premium, editorial restraint. Huge white space, refined serif, hairline rules, sea-glass palette.',
+		bestFor: 'Travelers & premium positioning',
+		sponsorStrategy: 'Tiered partner showcase (Medical / Official / Supporting)',
+		thumbClass: 'bg-gradient-to-b from-[#FAF7F2] via-[#D8E6E1] to-[#0F5E68]',
+		accent: '#0F5E68',
+		preview: { font: 'Georgia, serif', text: 'One perfect morning.', textClass: 'text-[#26221D] italic', chip: 'bg-[#0F5E68] text-white' },
+	},
+	{
+		href: '/prototype-5',
+		number: '05',
+		name: 'Split Times',
+		style: 'Data-Driven / Strava-Inspired',
+		blurb: 'The homepage as a race dashboard. Stat tiles, mono numerals, tabbed race selector, elevation profile.',
+		bestFor: 'Serious runners',
+		sponsorStrategy: 'Sticky desktop sponsor bar + partner data panel',
+		thumbClass: 'bg-gradient-to-br from-[#F6F8FA] via-[#9cc9ec] to-[#0B66C3]',
+		accent: '#FF5A1F',
+		preview: { font: "'Courier New', monospace", text: 'NOV 08 · 6:15 AM · ~0 ft', textClass: 'text-[#1B2430] font-semibold', chip: 'bg-[#FF5A1F] text-white' },
+	},
+];
+
+const SPONSOR_COMPARISON = [
+	{
+		strategy: 'Premium sponsor wall + featured partner',
+		proto: '01 · Sunrise Coastal',
+		whyItWorks: 'A dedicated, beautifully designed section signals that partners are part of the event story, not ads. The featured Medical Partner card gives the anchor sponsor hero-level treatment.',
+		marketing: 'Clear flagship placement to sell at a premium; the wall scales as more sponsors sign on.',
+		ux: 'Zero impact on the registration path — it lives after the event content, exactly where visitors expect credibility signals.',
+	},
+	{
+		strategy: 'Ribbons between sections',
+		proto: '02 · Race Mode',
+		whyItWorks: 'Sponsors appear at natural pauses in the scroll, styled in the site’s own visual language (knockout logos on dark), so they read as event branding.',
+		marketing: 'Highest impression count — every visitor scrolls past sponsors at least twice; single-partner ribbons create a sellable “section sponsor” product.',
+		ux: 'Slim strips never interrupt content; risk is clutter if more than 2–3 ribbons are added.',
+	},
+	{
+		strategy: 'Swipeable partner carousel',
+		proto: '03 · Beach Fest',
+		whyItWorks: 'Interactive cards give every sponsor equal, full-card real estate with room for a role line — playful, on-brand, and genuinely mobile-first.',
+		marketing: 'Each partner gets a “moment” rather than a logo in a row; card format leaves room for sponsor offers later.',
+		ux: 'Engaging on mobile where most traffic is; on desktop it centers into a static row so nothing is hidden.',
+	},
+	{
+		strategy: 'Tiered showcase',
+		proto: '04 · Las Olas Edition',
+		whyItWorks: 'Visual hierarchy (size, placement, labels) communicates prestige — the top tier looks genuinely exclusive, which elevates the whole event.',
+		marketing: 'Creates the sponsorship product ladder itself: tiers give sales a concrete upsell story and justify price differences.',
+		ux: 'Quiet, editorial, and scannable; smaller tiers get less visibility by design, which is the point but must be sold honestly.',
+	},
+	{
+		strategy: 'Sticky desktop bar + partner panel',
+		proto: '05 · Split Times',
+		whyItWorks: 'Partners are visible during the entire desktop session without occupying content space; the data-panel styles sponsors as trust infrastructure.',
+		marketing: 'Maximum time-on-screen of any strategy — sponsors are technically visible 100% of the desktop visit.',
+		ux: 'Costs 40px of viewport height on desktop and is absent on mobile, so mobile needs the backup panel; the most “always on” but also the easiest to tune out.',
+	},
+];
+---
+
+<Base
+	title="Fort Lauderdale 13.1 — Homepage Prototypes"
+	description="Five homepage design concepts for the Fort Lauderdale 13.1 Running Festival website redesign."
+	fontsHref={fonts}
+	bodyClass="font-inter bg-[#0e1420] text-white"
+>
+	<main class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+		<header class="max-w-2xl">
+			<p class="text-xs font-semibold uppercase tracking-[0.3em] text-sky-400">Website Redesign · Phase 1</p>
+			<h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">Fort Lauderdale 13.1<br />Homepage Prototypes</h1>
+			<p class="mt-5 text-lg text-white/70">
+				Five very different creative directions for {EVENT.name} · {EVENT.date}. Each is a full, responsive homepage —
+				open one, resize it, try it on your phone. Registration buttons link to RunSignUp (placeholder pricing).
+			</p>
+		</header>
+
+		<div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+			{PROTOTYPES.map((p, i) => (
+				<a
+					href={p.href}
+					class:list={[
+						'group overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition hover:-translate-y-1 hover:border-white/25 hover:shadow-2xl',
+						i === 4 && 'md:col-span-2',
+					]}
+				>
+					<div class={`relative flex aspect-[16/9] flex-col items-center justify-center gap-4 px-6 text-center ${p.thumbClass}`}>
+						<p class={`text-2xl sm:text-3xl ${p.preview.textClass}`} style={`font-family:${p.preview.font}`}>{p.preview.text}</p>
+						<span class={`rounded-full px-5 py-2 text-xs font-bold ${p.preview.chip}`}>Register Now</span>
+						<span class="absolute left-4 top-4 rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white/90 backdrop-blur">{p.number}</span>
+					</div>
+					<div class="p-6">
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h2 class="text-xl font-bold">{p.name}</h2>
+							<span class="text-xs font-semibold uppercase tracking-widest" style={`color:${p.accent}`}>{p.style}</span>
+						</div>
+						<p class="mt-2 text-sm leading-relaxed text-white/60">{p.blurb}</p>
+						<p class="mt-3 text-xs text-white/50"><span class="font-semibold uppercase tracking-wider text-white/40">Sponsor strategy:</span> {p.sponsorStrategy}</p>
+						<div class="mt-4 flex items-center justify-between">
+							<span class="text-xs text-white/40">Best for: {p.bestFor}</span>
+							<span class="text-sm font-semibold transition group-hover:translate-x-1" style={`color:${p.accent}`}>View prototype →</span>
+						</div>
+					</div>
+				</a>
+			))}
+		</div>
+
+		<!-- Sponsor strategy comparison -->
+		<section class="mt-20">
+			<p class="text-xs font-semibold uppercase tracking-[0.3em] text-sky-400">Sponsor Visibility</p>
+			<h2 class="mt-3 text-3xl font-extrabold tracking-tight">Five sponsor strategies, compared</h2>
+			<p class="mt-3 max-w-2xl text-white/70">
+				Each prototype places the same five current partners — Baptist Health, Visit Lauderdale, Fort Lauderdale Beach BID,
+				Liquid Youth, and Florida Fresh Dairy Farmers — using a different presentation strategy, so we can evaluate
+				visibility against user experience side by side. All logos are placeholder containers until final assets are supplied.
+			</p>
+
+			<div class="mt-10 space-y-5">
+				{SPONSOR_COMPARISON.map((c) => (
+					<div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-lg font-bold">{c.strategy}</h3>
+							<span class="font-mono text-xs text-white/50">{c.proto}</span>
+						</div>
+						<div class="mt-4 grid grid-cols-1 gap-5 text-sm leading-relaxed md:grid-cols-3">
+							<div>
+								<p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Why it works</p>
+								<p class="mt-1.5 text-white/70">{c.whyItWorks}</p>
+							</div>
+							<div>
+								<p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Marketing benefit</p>
+								<p class="mt-1.5 text-white/70">{c.marketing}</p>
+							</div>
+							<div>
+								<p class="text-xs font-semibold uppercase tracking-wider text-amber-400">UX impact</p>
+								<p class="mt-1.5 text-white/70">{c.ux}</p>
+							</div>
+						</div>
+					</div>
+				))}
+			</div>
+
+			<div class="mt-8 rounded-2xl border border-sky-400/30 bg-sky-400/10 p-6 sm:p-8">
+				<p class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-300">Recommendation</p>
+				<h3 class="mt-2 text-xl font-bold">Tiered showcase as the core, featured-partner treatment on top</h3>
+				<p class="mt-3 max-w-3xl text-sm leading-relaxed text-white/75">
+					The <strong class="text-white">tiered showcase (Prototype 4)</strong> is the strategy I'd recommend carrying into
+					the final site, whichever visual direction Josh picks — it's the only approach that both elevates the event's
+					perceived quality <em>and</em> creates a concrete sponsorship product ladder to sell (higher tier → bigger,
+					earlier, more exclusive placement). Pair it with the
+					<strong class="text-white">featured Medical Partner card (Prototype 1)</strong> for the anchor sponsor, and add
+					the <strong class="text-white">single-partner ribbon (Prototype 2)</strong> only if a presenting-level sponsor is
+					signed. The sticky bar and carousel are worth A/B-testing later, but neither should displace the register CTA in
+					the visual hierarchy: branding → Register → races → highlights → sponsors → everything else.
+				</p>
+			</div>
+		</section>
+
+		<footer class="mt-16 border-t border-white/10 pt-8 text-sm text-white/40">
+			<p>
+				Visual prototypes only — no backend, no real payment. All content preserved from
+				<a href="https://www.131fortlauderdale.com/" target="_blank" rel="noopener" class="text-white/60 underline underline-offset-4 hover:text-white">131fortlauderdale.com</a>.
+				Full concept rationale in <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs">02-designs/five-homepage-concepts.md</code>.
+			</p>
+		</footer>
+	</main>
+</Base>

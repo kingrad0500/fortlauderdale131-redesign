@@ -1,0 +1,29 @@
+---
+// Placeholder logo container — stands in for real sponsor logo assets.
+// Renders a monogram mark + wordmark so the placement reads as a premium
+// logo lockup, not a text list. Style the container via `class`.
+
+interface Props {
+	name: string;
+	class?: string;
+	/** Show the monogram square next to the wordmark */
+	mark?: boolean;
+}
+
+const { name, class: className, mark = true } = Astro.props;
+const initials = name
+	.split(/\s+/)
+	.filter((w) => /^[A-Z0-9]/.test(w))
+	.map((w) => w[0])
+	.slice(0, 2)
+	.join('');
+---
+
+<div class:list={['flex items-center justify-center gap-2.5', className]} title={`${name} — logo placeholder`}>
+	{mark && (
+		<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-current text-[11px] font-bold tracking-tight opacity-80" aria-hidden="true">
+			{initials}
+		</span>
+	)}
+	<span class="text-sm font-semibold leading-tight">{name}</span>
+</div>

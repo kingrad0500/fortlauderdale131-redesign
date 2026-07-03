@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import Countdown from '../components/Countdown.astro';
+import BackToGallery from '../components/BackToGallery.astro';
+import SponsorLogo from '../components/SponsorLogo.astro';
+import { EVENT, RACES, SCHEDULE, SPONSORS } from '../data/event.js';
+
+const fonts = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap';
+const STATS = ['FLAT', 'FAST', 'OCEANFRONT'];
+---
+
+<Base title="Prototype 2 — Race Mode · Fort Lauderdale 13.1" fontsHref={fonts} bodyClass="font-space bg-[#0A0E1A] text-white">
+	<!-- Minimal top bar -->
+	<header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0A0E1A]/90 backdrop-blur">
+		<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+			<a href="#" class="font-archivo text-lg font-bold uppercase tracking-tight">FTL<span class="text-[#D8FF3E]">13.1</span></a>
+			<nav class="hidden gap-8 text-xs font-bold uppercase tracking-[0.2em] text-white/70 md:flex">
+				<a href="#races" class="hover:text-white">Races</a>
+				<a href="#schedule" class="hover:text-white">Schedule</a>
+				<a href="#results" class="hover:text-white">Results</a>
+			</nav>
+			<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="bg-[#D8FF3E] px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-[#0A0E1A] transition hover:brightness-110">
+				Register Now
+			</a>
+		</div>
+	</header>
+
+	<!-- Hero: cinematic gradient stands in for dawn start-line video -->
+	<section class="relative flex min-h-[100svh] items-center overflow-hidden">
+		<div class="absolute inset-0 bg-gradient-to-br from-[#0A0E1A] via-[#161D2E] to-[#0e2a3f]"></div>
+		<div class="absolute -right-40 top-1/4 h-[32rem] w-[32rem] rounded-full bg-[#19C8FF]/15 blur-3xl"></div>
+		<div class="absolute bottom-0 left-1/4 h-64 w-[40rem] rounded-full bg-[#D8FF3E]/10 blur-3xl"></div>
+		<div class="relative mx-auto w-full max-w-7xl px-4 pt-24 sm:px-6">
+			<p class="text-xs font-bold uppercase tracking-[0.4em] text-[#19C8FF]">Fort Lauderdale Running Festival</p>
+			<h1 class="font-archivo mt-4 text-[13vw] font-black uppercase leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl" style="font-family:'Archivo Black','Archivo',sans-serif;">
+				13.1 miles<br />of <span class="text-[#D8FF3E]">ocean.</span>
+			</h1>
+			<p class="mt-6 text-sm font-bold uppercase tracking-[0.3em] text-white/70">Nov 8 2026 — Fort Lauderdale · Las Olas &amp; A1A</p>
+			<div class="mt-10 flex flex-wrap items-center gap-6">
+				<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="bg-[#D8FF3E] px-10 py-4 text-sm font-bold uppercase tracking-widest text-[#0A0E1A] shadow-[0_0_40px_rgba(216,255,62,0.3)] transition hover:brightness-110">
+					Register Now
+				</a>
+				<div class="text-white/80">
+					<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">Time to start</p>
+					<p class="font-mono text-2xl tabular-nums text-[#19C8FF]"><Countdown format="clock" /></p>
+				</div>
+			</div>
+			<p class="mt-16 animate-bounce text-2xl text-[#D8FF3E]" aria-hidden="true">▼</p>
+		</div>
+	</section>
+
+	<!-- Diagonal cut into race bars -->
+	<section id="races" class="relative bg-[#161D2E] pb-20 pt-24 [clip-path:polygon(0_3rem,100%_0,100%_100%,0_100%)]">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6">
+			<h2 class="font-archivo text-3xl font-black uppercase tracking-tight sm:text-5xl">Choose your race</h2>
+			<div class="mt-10 divide-y divide-white/10 border-y border-white/10">
+				{RACES.map((race) => (
+					<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="group flex min-h-[72px] flex-wrap items-center gap-x-6 gap-y-1 py-5 transition hover:bg-white/5 sm:flex-nowrap">
+						<span class="w-1.5 self-stretch bg-[#D8FF3E] opacity-0 transition group-hover:opacity-100"></span>
+						<span class="font-archivo w-full text-2xl font-black uppercase sm:w-auto sm:flex-1 sm:text-3xl">{race.name}</span>
+						<span class="font-mono text-sm text-white/60">{race.distance}</span>
+						<span class="font-mono text-sm text-[#19C8FF]">{race.startTime}</span>
+						<span class="font-mono text-sm text-white/60">{race.price}</span>
+						<span class="text-xl text-[#D8FF3E] transition group-hover:translate-x-2">▸</span>
+					</a>
+				))}
+			</div>
+			<p class="mt-4 text-xs uppercase tracking-widest text-white/40">Tap a race to register — pricing announced soon</p>
+		</div>
+	</section>
+
+	<!-- Sponsor strategy: ribbon strips between major sections — single featured partner first -->
+	<aside class="border-y border-white/10 bg-[#0d1424]">
+		<div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 py-5 sm:justify-between sm:px-6">
+			<p class="font-mono text-[10px] font-bold uppercase tracking-[0.35em] text-[#19C8FF]">Official Medical Partner</p>
+			<SponsorLogo name="Baptist Health" class="text-white" />
+			<p class="hidden font-mono text-[10px] uppercase tracking-widest text-white/40 lg:block">Course + finish-line medical coverage</p>
+		</div>
+	</aside>
+
+	<!-- Course: dark map with cyan route -->
+	<section class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+			<div>
+				<h2 class="font-archivo text-3xl font-black uppercase tracking-tight sm:text-5xl">The course</h2>
+				<p class="mt-4 max-w-md text-white/70">Sea level the whole way. Las Olas → Harbor Beach → A1A along the Atlantic. Built for PRs.</p>
+				<div class="mt-8 flex flex-wrap gap-3">
+					{STATS.map((s) => (
+						<span class="border border-[#19C8FF]/40 px-4 py-2 font-mono text-xs uppercase tracking-widest text-[#19C8FF]">{s}</span>
+					))}
+				</div>
+			</div>
+			<div class="relative aspect-[4/3] overflow-hidden border border-white/10 bg-[#0d1424]">
+				<svg viewBox="0 0 400 300" class="absolute inset-0 h-full w-full" aria-hidden="true">
+					<g stroke="#1c2740" stroke-width="1">
+						{Array.from({ length: 9 }, (_, i) => <line x1={(i + 1) * 40} y1="0" x2={(i + 1) * 40} y2="300" />)}
+						{Array.from({ length: 7 }, (_, i) => <line x1="0" y1={(i + 1) * 40} x2="400" y2={(i + 1) * 40} />)}
+					</g>
+					<path d="M50 250 L 120 250 L 120 160 L 220 160 L 220 80 L 350 80" fill="none" stroke="#19C8FF" stroke-width="4" stroke-linecap="round" />
+					<circle cx="50" cy="250" r="8" fill="#D8FF3E" />
+					<circle cx="350" cy="80" r="8" fill="#19C8FF" />
+				</svg>
+				<span class="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-widest text-white/40">Route map placeholder · elevation Δ ~0 ft</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Schedule as start list -->
+	<section id="schedule" class="border-y border-white/10 bg-[#0d1424]">
+		<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+			<h2 class="font-archivo text-3xl font-black uppercase tracking-tight sm:text-5xl">Race weekend</h2>
+			<div class="mt-10 divide-y divide-white/10 font-mono text-sm">
+				{SCHEDULE.map((item) => (
+					<div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[8rem_10rem_1fr]">
+						<span class="uppercase text-[#D8FF3E]">{item.day}</span>
+						<span class="tabular-nums text-[#19C8FF]">{item.time}</span>
+						<span class="text-white/80">{item.title} — <span class="text-white/50">{item.detail}</span></span>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Results promo -->
+	<section id="results" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+			<div>
+				<h2 class="font-archivo text-3xl font-black uppercase tracking-tight sm:text-5xl">2025 results<br />&amp; photos</h2>
+				<p class="mt-4 max-w-md text-white/70">See how last year's field ran it, then come take their spots.</p>
+				<a href={EVENT.resultsUrl} target="_blank" rel="noopener" class="mt-8 inline-block border border-[#D8FF3E] px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-[#D8FF3E] transition hover:bg-[#D8FF3E] hover:text-[#0A0E1A]">
+					Results on Athlinks ▸
+				</a>
+			</div>
+			<div class="grid grid-cols-3 gap-3">
+				{['from-[#19C8FF]/60 to-[#0A0E1A]', 'from-[#D8FF3E]/50 to-[#0A0E1A]', 'from-[#161D2E] to-[#19C8FF]/40'].map((g) => (
+					<div class={`aspect-[3/4] bg-gradient-to-b ${g}`}></div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Second sponsor ribbon: all partners, white knockout treatment -->
+	<aside class="border-y border-white/10 bg-[#0d1424]">
+		<div class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+			<p class="text-center font-mono text-[10px] font-bold uppercase tracking-[0.35em] text-white/50">Official Partners — Fort Lauderdale 13.1</p>
+			<div class="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+				{SPONSORS.map((s) => (
+					<SponsorLogo name={s.name} class="text-white/50 transition hover:text-white" />
+				))}
+			</div>
+		</div>
+	</aside>
+
+	<!-- Register marquee -->
+	<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="block overflow-hidden border-y border-[#D8FF3E]/30 bg-[#D8FF3E] py-4" aria-label="Register Now">
+		<div class="animate-marquee flex w-max whitespace-nowrap font-archivo text-2xl font-black uppercase tracking-tight text-[#0A0E1A]">
+			{Array.from({ length: 2 }, () => (
+				<span>{Array.from({ length: 8 }, () => ' REGISTER ▸ ').join('')}</span>
+			))}
+		</div>
+	</a>
+
+	<!-- Footer -->
+	<footer class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+		<p class="text-center text-xs uppercase tracking-widest text-white/30">
+			Volunteer · Contact · FAQ — Prototype 2 of 5 · “Race Mode” · Partner logos are placeholders
+		</p>
+	</footer>
+
+	<!-- Mobile fixed register bar -->
+	<div class="fixed inset-x-0 bottom-0 z-50 md:hidden">
+		<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="block bg-[#D8FF3E] py-4 text-center text-sm font-bold uppercase tracking-[0.3em] text-[#0A0E1A] active:brightness-90">
+			Register Now
+		</a>
+	</div>
+
+	<BackToGallery />
+</Base>

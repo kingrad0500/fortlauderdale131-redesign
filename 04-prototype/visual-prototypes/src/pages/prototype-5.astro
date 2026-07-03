@@ -1,0 +1,259 @@
+---
+import Base from '../layouts/Base.astro';
+import Countdown from '../components/Countdown.astro';
+import BackToGallery from '../components/BackToGallery.astro';
+import SponsorLogo from '../components/SponsorLogo.astro';
+import { EVENT, RACES, SCHEDULE, TRIP_LINKS, SPONSORS } from '../data/event.js';
+
+const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
+
+const HERO_STATS = [
+	{ value: 'NOV 08', unit: '2026', label: 'Race day' },
+	{ value: '6:15', unit: 'AM', label: 'First start' },
+	{ value: '~0', unit: 'ft', label: 'Elevation Δ' },
+	{ value: '4', unit: 'races', label: '5K – 13.1' },
+];
+
+const BY_THE_NUMBERS = [
+	{ value: '4', label: 'race distances' },
+	{ value: '13.1', label: 'oceanfront miles' },
+	{ value: '1', label: 'beach festival finish' },
+];
+---
+
+<Base title="Prototype 5 — Split Times · Fort Lauderdale 13.1" fontsHref={fonts} bodyClass="font-plex bg-[#F6F8FA] text-[#1B2430]">
+	<!-- App bar -->
+	<header class="sticky top-0 z-50 border-b border-[#1B2430]/10 bg-white">
+		<div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+			<a href="#" class="text-base font-bold">FTL<span class="text-[#0B66C3]">13.1</span></a>
+			<nav class="hidden gap-7 text-sm font-medium text-[#1B2430]/70 md:flex">
+				{['Races', 'Schedule', 'Results', 'Resources'].map((item) => <a href="#" class="hover:text-[#0B66C3]">{item}</a>)}
+			</nav>
+			<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="rounded-lg bg-[#FF5A1F] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]">
+				Register Now
+			</a>
+		</div>
+		<!-- Sponsor strategy: sticky sponsor bar, desktop only — always visible, never in the way -->
+		<div class="hidden border-t border-[#1B2430]/5 bg-[#F6F8FA] md:block">
+			<div class="mx-auto flex h-10 max-w-6xl items-center gap-6 overflow-hidden px-4 sm:px-6">
+				<span class="shrink-0 font-plex-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#1B2430]/40">Official Partners</span>
+				{SPONSORS.map((s) => (
+					<SponsorLogo name={s.name} mark={false} class="shrink-0 text-[#1B2430]/45 transition hover:text-[#0B66C3] [&>span:last-child]:text-xs" />
+				))}
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero dashboard -->
+	<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+		<div class="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
+			<div class="rounded-2xl border border-[#1B2430]/10 bg-white p-6 sm:p-8">
+				<p class="font-plex-mono text-xs uppercase tracking-widest text-[#0B66C3]">Running Festival · Fort Lauderdale, FL</p>
+				<h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Fort Lauderdale 13.1</h1>
+				<div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+					{HERO_STATS.map((s) => (
+						<div class="rounded-xl bg-[#F6F8FA] p-4">
+							<p class="font-plex-mono text-xl font-semibold tabular-nums text-[#0B66C3]">{s.value}<span class="ml-1 text-xs text-[#1B2430]/50">{s.unit}</span></p>
+							<p class="mt-1 text-xs text-[#1B2430]/60">{s.label}</p>
+						</div>
+					))}
+				</div>
+				<div class="mt-6 flex flex-wrap items-center gap-5">
+					<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="rounded-lg bg-[#FF5A1F] px-8 py-3.5 text-sm font-semibold text-white transition hover:brightness-105">
+						Register Now
+					</a>
+					<p class="font-plex-mono text-sm tabular-nums text-[#1B2430]/70">T-minus <Countdown format="dhm" class="font-semibold text-[#0E9F6E]" /></p>
+				</div>
+			</div>
+			<div class="min-h-56 rounded-2xl bg-gradient-to-br from-[#0B66C3] via-[#3a8ad4] to-[#9cc9ec] lg:min-h-0">
+				<p class="p-4 font-plex-mono text-[10px] uppercase tracking-widest text-white/70">Race photo placeholder</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Race selector tabs -->
+	<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+		<h2 class="text-2xl font-bold tracking-tight">Choose your race</h2>
+		<div class="mt-5 flex gap-1 overflow-x-auto rounded-xl bg-[#1B2430]/5 p-1" role="tablist" aria-label="Race distances">
+			{RACES.map((race, i) => (
+				<button
+					role="tab"
+					aria-selected={i === 0 ? 'true' : 'false'}
+					aria-controls={`panel-${race.id}`}
+					id={`tab-${race.id}`}
+					class:list={[
+						'js-race-tab shrink-0 rounded-lg px-5 py-2.5 font-plex-mono text-sm font-medium transition',
+						i === 0 ? 'bg-white text-[#0B66C3] shadow-sm' : 'text-[#1B2430]/60 hover:text-[#1B2430]',
+					]}
+					data-race={race.id}
+				>
+					{race.name}
+				</button>
+			))}
+		</div>
+		{RACES.map((race, i) => (
+			<div
+				role="tabpanel"
+				id={`panel-${race.id}`}
+				aria-labelledby={`tab-${race.id}`}
+				class:list={['js-race-panel mt-4 rounded-2xl border border-[#1B2430]/10 bg-white p-6 sm:p-8', i !== 0 && 'hidden']}
+				data-race={race.id}
+			>
+				<div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_auto]">
+					<div>
+						<h3 class="text-xl font-bold">{race.name}</h3>
+						<p class="mt-1 text-sm text-[#1B2430]/70">{race.audience}</p>
+						<div class="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-plex-mono text-sm tabular-nums">
+							<span><span class="text-[#1B2430]/50">DIST</span> {race.distance}</span>
+							<span><span class="text-[#1B2430]/50">START</span> <span class="text-[#0E9F6E]">{race.startTime}</span></span>
+							<span><span class="text-[#1B2430]/50">PRICE</span> from {race.price}</span>
+						</div>
+					</div>
+					<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="rounded-lg bg-[#FF5A1F] px-6 py-3 text-center text-sm font-semibold text-white transition hover:brightness-105">
+						Register this race →
+					</a>
+				</div>
+			</div>
+		))}
+	</section>
+
+	<!-- Course profile -->
+	<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+		<div class="rounded-2xl border border-[#1B2430]/10 bg-white p-6 sm:p-8">
+			<div class="flex flex-wrap items-baseline justify-between gap-2">
+				<h2 class="text-2xl font-bold tracking-tight">Course profile</h2>
+				<p class="font-plex-mono text-xs uppercase tracking-widest text-[#0E9F6E]">Flat · Fast · Sea level</p>
+			</div>
+			<div class="mt-6 overflow-x-auto">
+				<svg viewBox="0 0 800 160" class="h-40 w-full min-w-[640px]" aria-label="Elevation chart placeholder — nearly flat course">
+					<g stroke="#e5eaf0" stroke-width="1">
+						{[40, 80, 120].map((y) => <line x1="0" y1={y} x2="800" y2={y} />)}
+					</g>
+					<path d="M0 120 L 100 118 L 200 122 L 300 116 L 400 120 L 500 114 L 600 119 L 700 116 L 800 120 L 800 160 L 0 160 Z" fill="#0B66C3" opacity="0.12" />
+					<path d="M0 120 L 100 118 L 200 122 L 300 116 L 400 120 L 500 114 L 600 119 L 700 116 L 800 120" fill="none" stroke="#0B66C3" stroke-width="2.5" />
+					{[100, 200, 300, 400, 500, 600, 700].map((x, i) => (
+						<>
+							<circle cx={x} cy="140" r="3" fill="#0E9F6E" />
+							<text x={x} y="155" text-anchor="middle" font-size="10" fill="#7a8494" font-family="IBM Plex Mono, monospace">mi {(i + 1) * 1.6}</text>
+						</>
+					))}
+				</svg>
+			</div>
+			<p class="mt-3 font-plex-mono text-xs text-[#1B2430]/50">● aid stations · elevation range ≈ 0–12 ft · Las Olas → Harbor Beach → A1A oceanfront</p>
+		</div>
+	</section>
+
+	<!-- Schedule table -->
+	<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+		<div class="rounded-2xl border border-[#1B2430]/10 bg-white p-6 sm:p-8">
+			<h2 class="text-2xl font-bold tracking-tight">Race weekend</h2>
+			<div class="mt-5 divide-y divide-[#1B2430]/5">
+				{SCHEDULE.map((item) => (
+					<div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[7rem_9rem_1fr]">
+						<span class="font-plex-mono text-sm font-medium text-[#0B66C3]">{item.day.toUpperCase()}</span>
+						<span class="font-plex-mono text-sm tabular-nums">{item.time}</span>
+						<span class="text-sm"><span class="font-semibold">{item.title}</span> <span class="text-[#1B2430]/50">· {item.detail}</span></span>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- By the numbers + results -->
+	<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+		<div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr]">
+			<div class="rounded-2xl border border-[#1B2430]/10 bg-white p-6 sm:p-8">
+				<h2 class="text-2xl font-bold tracking-tight">The event, by the numbers</h2>
+				<div class="mt-6 grid grid-cols-3 gap-4">
+					{BY_THE_NUMBERS.map((n) => (
+						<div>
+							<p class="font-plex-mono text-3xl font-semibold tabular-nums text-[#0B66C3]">{n.value}</p>
+							<p class="mt-1 text-xs text-[#1B2430]/60">{n.label}</p>
+						</div>
+					))}
+				</div>
+				<a href={EVENT.resultsUrl} target="_blank" rel="noopener" class="mt-6 inline-block rounded-lg border border-[#0B66C3] px-5 py-2.5 text-sm font-semibold text-[#0B66C3] transition hover:bg-[#0B66C3] hover:text-white">
+					Full 2025 results on Athlinks →
+				</a>
+			</div>
+			<div class="grid grid-cols-3 gap-3">
+				{['from-[#0B66C3] to-[#9cc9ec]', 'from-[#0E9F6E] to-[#a5e3cd]', 'from-[#FF5A1F] to-[#ffc2a8]'].map((g) => (
+					<div class={`rounded-2xl bg-gradient-to-b ${g}`}></div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Know before you go -->
+	<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+		<h2 class="text-2xl font-bold tracking-tight">Know before you go</h2>
+		<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{TRIP_LINKS.map((link) => (
+				<a href="#" class="rounded-2xl border border-[#1B2430]/10 bg-white p-5 transition hover:border-[#0B66C3] hover:shadow-sm">
+					<h3 class="text-sm font-semibold">{link.title} →</h3>
+					<p class="mt-1 text-xs text-[#1B2430]/60">{link.detail}</p>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<!-- Partner panel: sponsors as trust signals in the dashboard language -->
+	<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+		<div class="rounded-2xl border border-[#1B2430]/10 bg-white p-6 sm:p-8">
+			<div class="flex flex-wrap items-baseline justify-between gap-2">
+				<h2 class="text-2xl font-bold tracking-tight">Official partners</h2>
+				<p class="font-plex-mono text-xs uppercase tracking-widest text-[#1B2430]/40">{SPONSORS.length} organizations</p>
+			</div>
+			<div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				{SPONSORS.map((s) => (
+					<div class="flex items-center justify-between gap-3 rounded-xl bg-[#F6F8FA] p-4">
+						<SponsorLogo name={s.name} class="text-[#1B2430]/70" />
+						<span class:list={['shrink-0 rounded-full px-2.5 py-1 font-plex-mono text-[10px] uppercase tracking-wide', s.featured ? 'bg-[#0E9F6E]/10 text-[#0E9F6E]' : 'bg-[#0B66C3]/10 text-[#0B66C3]']}>
+							{s.featured ? 'Medical' : 'Partner'}
+						</span>
+					</div>
+				))}
+			</div>
+			<p class="mt-4 font-plex-mono text-[10px] uppercase tracking-widest text-[#1B2430]/35">Logo placeholders — final assets to be supplied</p>
+		</div>
+	</section>
+
+	<!-- Volunteer + footer -->
+	<footer class="mt-8 border-t border-[#1B2430]/10 bg-white">
+		<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+			<div class="rounded-2xl bg-[#F6F8FA] p-6 text-center">
+				<p class="text-sm font-semibold">Want the best seat on the course? <a href="#" class="text-[#0B66C3] hover:underline">Volunteer on race day →</a></p>
+			</div>
+			<p class="mt-8 pb-16 text-center text-xs text-[#1B2430]/40 md:pb-0">
+				{EVENT.name} · {EVENT.location} — Prototype 5 of 5 · “Split Times”
+			</p>
+		</div>
+	</footer>
+
+	<!-- Mobile register bar with price -->
+	<div class="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between border-t border-[#1B2430]/10 bg-white px-4 py-3 md:hidden">
+		<span class="font-plex-mono text-sm tabular-nums text-[#1B2430]/70">From $— · Nov 08</span>
+		<a href={EVENT.registrationUrl} target="_blank" rel="noopener" class="rounded-lg bg-[#FF5A1F] px-6 py-2.5 text-sm font-semibold text-white">Register</a>
+	</div>
+
+	<BackToGallery />
+
+	<script>
+		// Race selector tabs — swap panels in place, no page loads
+		const tabs = document.querySelectorAll<HTMLButtonElement>('.js-race-tab');
+		const panels = document.querySelectorAll<HTMLElement>('.js-race-panel');
+		tabs.forEach((tab) => {
+			tab.addEventListener('click', () => {
+				tabs.forEach((t) => {
+					const active = t === tab;
+					t.setAttribute('aria-selected', String(active));
+					t.classList.toggle('bg-white', active);
+					t.classList.toggle('text-[#0B66C3]', active);
+					t.classList.toggle('shadow-sm', active);
+					t.classList.toggle('text-[#1B2430]/60', !active);
+				});
+				panels.forEach((p) => p.classList.toggle('hidden', p.dataset.race !== tab.dataset.race));
+			});
+		});
+	</script>
+</Base>
